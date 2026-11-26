@@ -40,5 +40,5 @@ For start the user name is admin and the password is 123.
 
 The system is now ready to run with Docker Compose.
 
-A Note on Communication & Growth
-I am a Venezuelan developer currently at a B1/B2 English level. This project served not only as a technical challenge but also as a practice ground for my professional English writing. While my earlier commits in other versions were in Spanish, this repository reflects my commitment to mastering English for the global tech market.
+## First run
+Create the admin user with the provided seed script and set its password in your `.env` file.
