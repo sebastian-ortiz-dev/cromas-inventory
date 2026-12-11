@@ -5,11 +5,6 @@ from dotenv import load_dotenv
 from create_app import crear_app
 from testcontainers.postgres import PostgresContainer
 from model_db.class_singlen import instancia_conexion
-from secure.create_cookie import create_cookie_refresh
-import jwt
-import time
-import math
-import uuid
 load_dotenv()
 
 postgres = PostgresContainer("postgres:17-alpine")
@@ -48,11 +43,11 @@ def test_folder():
 
 @pytest.fixture(scope="session", autouse=True)
 def postgres_db_test():
-    postgres.start()
+    postgres.start() 
 
     os.environ["DB_HOST"] = postgres.get_container_host_ip()
     os.environ["DB_PORT"] = str(postgres.get_exposed_port(5432))
-    os.environ["DB_USERNAME"] = postgres.username
+    os.environ["DB_USER"] = postgres.username
     os.environ["DB_PASSWORD"] = postgres.password
     os.environ["DB_NAME"] = postgres.dbname
 
@@ -67,6 +62,8 @@ def postgres_db_test():
     yield
 
     postgres.stop()
+
+    
 
 @pytest.fixture()
 def client(app_test):
