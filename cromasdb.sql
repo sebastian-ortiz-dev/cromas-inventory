@@ -116,7 +116,7 @@ CREATE TABLE IF NOT EXISTS producto (
     id_producto integer NOT NULL,
     nombre_producto character varying(255) NOT NULL,
     descripcion character varying(500),
-    precio_venta numeric(10,2) NOT NULL,
+    precio_venta numeric(10, 2) NOT NULL,
     cantidad integer NOT NULL,
     fecha_actualizacion date NOT NULL,
     imagen character varying(500),

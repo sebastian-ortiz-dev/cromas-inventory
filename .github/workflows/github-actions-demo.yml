@@ -1,6 +1,11 @@
 name: GitHub Actions CI pipeline
 run-name: ${{ github.actor }} is testing out GitHub Actions CI
-on: [push]
+on: 
+  push:
+    branches:
+      - main
+      - feature/*
+      - master
 jobs:
   CI_pipeline:
     runs-on: ubuntu-latest
